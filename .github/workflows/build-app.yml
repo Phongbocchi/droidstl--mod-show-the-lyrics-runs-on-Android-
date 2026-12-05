@@ -1,0 +1,116 @@
+name: Build Lyrics Bridge APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-app.yml'
+
+jobs:
+  build:
+    name: Android app (Lyrics Bridge)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.10.2'
+      - name: Unpack sources and build
+        shell: bash
+        run: |
+          set -eo pipefail
+          # unpack the sources that are stored (compressed) at the very end of this step
+          sed -n '/^#PAYLOAD$/,$p' "$0" | tail -n +2 | base64 -d | tar xz
+          cd bridge-app
+          gradle assembleDebug --no-daemon --console=plain 2>&1 | tee build.log
+          exit 0
+          #PAYLOAD
+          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
+          t7rV7c9t/wEawFX0AHgAAA==
+      - name: Show errors in the run summary
+        if: failure()
+        working-directory: bridge-app
+        run: |
+          touch build.log
+          {
+            echo '### Build failed - send a screenshot of this box'
+            echo '```'
+            grep -n -i -E 'what went wrong|error:|could not|not found|unsupported|failed|invalid|unexpected' build.log | head -n 40 || true
+            echo '...'
+            tail -n 25 build.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lyrics-bridge-apk
+          path: bridge-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
